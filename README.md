@@ -23,9 +23,10 @@ refresh matching and a performance readout. The platform choices are recorded in
 
 ## Features
 
-- **Three playback modes**
+- **Four playback modes**
   - **Span** — one video source sampled equally across all selected monitors
   - **Individual** — one independent video source per monitor
+  - **Hap** — one frame-locked HAP clip per monitor
   - **Split** — one high-resolution source divided into a configurable grid of outputs (e.g. 4K → 2×2 1080p)
 - **HAP / HapQ playback** — from-scratch BCn texture upload and YCoCg-to-RGB shader; no third-party HAP library
 - **Hardware decode** — Windows: H.264 and HEVC via Media Foundation (DXGI device manager) with automatic
@@ -35,10 +36,6 @@ refresh matching and a performance readout. The platform choices are recorded in
 - **Convert to HAP** — optional dialog to transcode a source to HAP via FFmpeg (see below)
 - **Identify screens** — numbered overlays on every monitor to confirm assignment before performing
 - **AMD / NVIDIA / Intel / integrated GPU support on Windows** — any Direct3D 11 Feature Level 11.0 GPU
-
-## Screenshots
-
-_Screenshots will be added before the 1.0.0 GA release._
 
 ## System requirements
 

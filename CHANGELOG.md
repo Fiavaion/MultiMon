@@ -28,6 +28,8 @@ included; the macOS port is new.
   device-pull have not been run on hardware; Windows stability is verified on AMD and NVIDIA.
 - The Windows build is unsigned (SmartScreen warns on first run); the macOS build is signed but not notarized.
 - Convert to HAP resolves FFmpeg from `PATH`; FFmpeg is not bundled.
+- The macOS DMG is the 1.0.0-rc.1 Mac build (source: tag `v1.0.0-rc.1-mac`), so the app reports its version as
+  1.0.0-rc.1. A rebuild that reports 1.0.0 will follow.
 
 ---
 
