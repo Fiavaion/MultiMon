@@ -30,13 +30,23 @@ jobs:
             exit 1
           fi
 
-      - name: Publish release kit
+      # publish-release.ps1 needs the Inno Setup compiler for the installer; not every runner image has it.
+      - name: Install Inno Setup if the runner lacks it
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Publish release kit and installer
         run: powershell -ExecutionPolicy Bypass -File scripts/publish-release.ps1
 
       - uses: actions/upload-artifact@v4
         with:
           name: windows-kit
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*-setup.exe
           if-no-files-found: error
 
   macos:

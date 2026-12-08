@@ -6,7 +6,8 @@ Artifacts per release:
 
 | Platform | File | Built by |
 |---|---|---|
-| Windows x64 | `MultiMon-<version>-win-x64.zip` | `scripts/publish-release.ps1` |
+| Windows x64 (installer) | `MultiMon-<version>-win-x64-setup.exe` | `scripts/publish-release.ps1` (Inno Setup, `scripts/MultiMon.iss`) |
+| Windows x64 (portable) | `MultiMon-<version>-win-x64.zip` | `scripts/publish-release.ps1` |
 | macOS (Apple Silicon) | `MultiMon-<version>-macos-arm64.dmg` | `scripts/publish-release-mac.sh` |
 
 CI runs both scripts on a tag push; both also run locally, unchanged.
@@ -28,9 +29,9 @@ CI runs both scripts on a tag push; both also run locally, unchanged.
    git push origin vX.Y.Z
    ```
    The tag must match `<Version>` exactly, minus the leading `v` — the workflow fails fast if it does not.
-6. **Watch `.github/workflows/release.yml`.** `windows-latest` builds the zip, `macos-latest` builds
-   (and, with the secrets below, signs and notarizes) the DMG, and a third job attaches both to a
-   **draft** GitHub release for the tag.
+6. **Watch `.github/workflows/release.yml`.** `windows-latest` builds the zip and the installer,
+   `macos-latest` builds (and, with the secrets below, signs and notarizes) the DMG, and a third job
+   attaches all three to a **draft** GitHub release for the tag.
 7. **Publish the draft by hand** once the artifacts have been downloaded and smoke-tested. Nothing is
    published automatically.
 
@@ -43,8 +44,8 @@ projects each platform can run.
 ## 2. GitHub secrets
 
 All six are optional. With none of them set the workflow still succeeds and produces an **unsigned**
-DMG (macOS shows the "unidentified developer" warning; users right-click → Open). The Windows zip is
-unsigned either way — there is no Windows code-signing certificate yet.
+DMG (macOS shows the "unidentified developer" warning; users right-click → Open). The Windows zip and
+installer are unsigned either way — there is no Windows code-signing certificate yet.
 
 | Secret | What it is | How to produce it |
 |---|---|---|
@@ -90,9 +91,10 @@ not run on real hardware.
 Identical to what CI runs; useful for testing a kit before tagging.
 
 ```powershell
-# Windows
+# Windows (the installer needs Inno Setup 6.3+: winget install JRSoftware.InnoSetup; -SkipInstaller builds the zip only)
 powershell -ExecutionPolicy Bypass -File scripts\publish-release.ps1
 # -> dist\MultiMon-<version>-win-x64.zip
+# -> dist\MultiMon-<version>-win-x64-setup.exe
 ```
 
 ```bash

@@ -50,9 +50,14 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for the full Windows list. In short:
 
 ### Windows
 
-1. Download `MultiMon-<version>-win-x64.zip` from the [Releases](https://github.com/Fiavaion/MultiMon/releases)
-   page and unzip it to any folder.
-2. Run `MultiMon.Control.exe` (or the included `Launch MultiMon App.bat`).
+1. Download `MultiMon-<version>-win-x64-setup.exe` from the
+   [Releases](https://github.com/Fiavaion/MultiMon/releases) page and run it. It installs for the current
+   user without administrator rights; choose **Install for all users** in the first dialog for a
+   machine-wide install.
+2. Start **MultiMon** from the Start menu. To remove it, use **Settings → Apps → Installed apps**.
+
+**Portable alternative:** download `MultiMon-<version>-win-x64.zip`, unzip it to any folder and run
+`App\MultiMon.Control.exe`. The zip also carries the stress harness.
 
 ### macOS
 
@@ -63,8 +68,8 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for the full Windows list. In short:
 
 ### Windows SmartScreen prompt
 
-This release is unsigned, so Windows may show a SmartScreen warning on first run: click **More info** →
-**Run anyway**. Code-signing is planned for a future release (see
+This release is unsigned, so Windows may show a SmartScreen warning when you run the installer (or the
+exe from the zip): click **More info** → **Run anyway**. Code-signing is planned for a future release (see
 [docs/adr/0004](docs/adr/0004-v1-launch-packaging-licence-signing.md)).
 
 ## FFmpeg — only for "Convert to HAP"
@@ -99,7 +104,8 @@ Run the stress harness (the primary verification gate):
 dotnet run --project MultiMon.Stress -- --cycles=50 --windows=1
 ```
 
-Produce a self-contained release zip:
+Produce the self-contained release zip and the Windows installer (the installer needs
+[Inno Setup](https://jrsoftware.org/isinfo.php) 6.3 or later; pass `-SkipInstaller` to build the zip only):
 
 ```powershell
 pwsh scripts/publish-release.ps1

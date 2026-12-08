@@ -75,8 +75,9 @@ FFmpeg 5.0 or later is recommended. MultiMon has been tested with FFmpeg 8.0.
 
 ## Disk space
 
-The self-contained distribution kit is approximately 100–150 MB unpacked (dominated by the .NET
-runtime). No additional installation is performed; the kit runs from the folder where it is unzipped.
+The installed app is approximately 140 MB (dominated by the bundled .NET runtime). The installer
+needs no administrator rights for a per-user install. The zip kit is an alternative that runs from the
+folder where it is unzipped, with nothing else installed.
 
 ## Network
 

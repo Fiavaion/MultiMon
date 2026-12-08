@@ -6,6 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Windows installer** (`MultiMon-<version>-win-x64-setup.exe`, built with Inno Setup by
+  `scripts/publish-release.ps1`) — installs for the current user without administrator rights, or for all
+  users on request; adds a Start menu shortcut, an optional desktop shortcut and an uninstaller. The zip kit
+  remains as a portable alternative. The installer is unsigned, like the app.
+
+---
+
 ## [1.0.0] - 2026-10-18
 
 First stable release, for **Windows (x64)** and **macOS (Apple Silicon)**. Everything in 1.0.0-rc.1 below is
